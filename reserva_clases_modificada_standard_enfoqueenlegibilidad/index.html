@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Clases - Oficial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <span class="brand">Reserva clases</span>
+            <div id="reloj" class="clock"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Nueva Reserva</h2>
+            <form id="formReserva">
+                <div class="field">
+                    <label>Profesor/a:</label>
+                    <select id="profesor" required>
+                        <option value="">Seleccione un docente...</option>
+                        <option value="Dr. Smith">Dr. Smith - Física</option>
+                        <option value="Dra. Luna">Dra. Luna - Literatura</option>
+                    </select>
+                </div>
+                <div class="row">
+                    <div class="field">
+                        <label>Fecha:</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                    <div class="field">
+                        <label>Hora:</label>
+                        <input type="time" id="hora" required>
+                    </div>
+                </div>
+                
+                <div class="resumen" id="resumen">Esperando datos...</div>
+
+                <div class="actions">
+                    <button type="submit" class="btn-main">Confirmar Reserva</button>
+                    <button type="button" id="btnLimpiar" class="btn-alt">Limpiar Campos</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const clockEl = document.getElementById('reloj');
+        const form = document.getElementById('formReserva');
+        
+        function updateClock() {
+            const now = new Date();
+            clockEl.textContent = now.toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'medium' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        document.getElementById('btnLimpiar').onclick = () => {
+            if(confirm('¿Deseas borrar todos los campos del formulario?')) {
+                form.reset();
+                document.getElementById('resumen').textContent = "Esperando datos...";
+            }
+        };
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            alert('¡Reserva confirmada con éxito!');
+        };
+    </script>
+</body>
+</html>
